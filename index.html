@@ -5,9 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#6D4AFF" id="browserThemeColor">
 <title>SePDF — Simple Online PDF Tools</title>
-<meta name="description" content="Merge, split, compress, and rotate PDF documents easily, right in your browser.">
+<link rel="icon" type="image/png" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+
+<meta property="og:image" content="https://seluminaid.github.io/sepdfid/logo.jpg">
+<meta name="twitter:image" content="https://seluminaid.github.io/sepdfid/logo.jpg">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "SePDF",
+ "url": "https://seluminaid.github.io/sepdfid/",
+ "image": "https://seluminaid.github.io/sepdfid/logo.jpg"
+}
+</script>
+
+<meta name="description" content="Merge, split, compress, rotate, organize, number, watermark, and turn images into PDF, right in your browser.">
 <meta property="og:title" content="SePDF — Simple Online PDF Tools">
-<meta property="og:description" content="Merge, split, compress, and rotate PDF documents easily, right in your browser.">
+<meta property="og:description" content="Merge, split, compress, rotate, organize, number, watermark, and turn images into PDF, right in your browser.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,6 +104,16 @@ button { cursor: pointer; }
   .picker { grid-template-columns: repeat(4, 1fr); }
   .pick small { display: block; }
 }
+.field select { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-size: 0.95rem; }
+.field select:focus { border-color: var(--accent); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mini { min-height: 40px; padding: 8px 14px; font-size: 0.85rem; }
+.quick { display: flex; gap: 8px; margin: 8px 0 0; flex-wrap: wrap; }
+.sub-box { padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 14px; }
+.sub-box > .choice { margin-bottom: 12px; }
+.sub-box > .choice:last-child { margin-bottom: 0; }
+@media (max-width: 720px) { .picker li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 400px) { .grid2 { grid-template-columns: 1fr; gap: 0; } }
 .hint { font-size: 0.85rem; color: var(--text-dim); margin: 0 0 14px; }
 .hint.bad { color: var(--danger); }
 .hint.good { color: var(--success); }
@@ -205,7 +231,7 @@ dialog form { margin-top: 16px; }
   <section class="hero">
     <div class="hero-inner">
       <h1 data-i18n="hero_title">Your PDF, Simplified.</h1>
-      <p class="hero-sub" data-i18n="hero_sub">Merge, split, compress, and rotate PDF documents easily, right in your browser.</p>
+      <p class="hero-sub" data-i18n="hero_sub">Merge, split, compress, rotate, organize, number, watermark, and turn images into PDF, right in your browser.</p>
     </div>
   </section>
 
@@ -215,6 +241,9 @@ dialog form { margin-top: 16px; }
       <li><button type="button" class="pick" data-tool="split" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M3 13h18" stroke-dasharray="3 3"/></svg><b data-i18n="tool_split">Split PDF</b><small data-i18n="pick_split_d">Extract specific pages</small></button></li>
       <li><button type="button" class="pick" data-tool="compress" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5"/></svg><b data-i18n="tool_compress">Compress PDF</b><small data-i18n="pick_compress_d">Reduce file size</small></button></li>
       <li><button type="button" class="pick" data-tool="rotate" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg><b data-i18n="tool_rotate">Rotate PDF</b><small data-i18n="pick_rotate_d">Turn pages around</small></button></li>
+      <li><button type="button" class="pick" data-tool="images" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><b data-i18n="tool_images">Images to PDF</b><small data-i18n="pick_images_d">Photos and scans to PDF</small></button></li>
+      <li><button type="button" class="pick" data-tool="organize" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="10" height="13" rx="1.5"/><path d="M10 20h8a2 2 0 0 0 2-2V8"/></svg><b data-i18n="tool_organize">Organize Pages</b><small data-i18n="pick_organize_d">Delete and reorder pages</small></button></li>
+      <li><button type="button" class="pick" data-tool="stamp" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3L7 21M17 3l-2 18M4 9h17M3 15h17"/></svg><b data-i18n="tool_stamp">Number &amp; Watermark</b><small data-i18n="pick_stamp_d">Page numbers, text watermark</small></button></li>
     </ul>
     <div class="generator-card">
 
@@ -271,6 +300,102 @@ dialog form { margin-top: 16px; }
             </fieldset>
             <p class="hint" data-i18n="hint_lossy">JPEG images inside the PDF are recompressed, so image quality may be reduced. Text and vector graphics are not changed. PDFs without JPEG images will barely shrink.</p>
           </div>
+          <div id="optImages" hidden>
+            <fieldset class="field">
+              <legend data-i18n="lbl_imgsize">Page size</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="imgsize" value="fit" checked><span data-i18n="sz_fit">Fit to image</span></label>
+                <label class="choice"><input type="radio" name="imgsize" value="a4"><span>A4</span></label>
+                <label class="choice"><input type="radio" name="imgsize" value="letter"><span>Letter</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend data-i18n="lbl_imgmargin">Margin</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="imgmargin" value="none"><span data-i18n="mg_none">None</span></label>
+                <label class="choice"><input type="radio" name="imgmargin" value="small" checked><span data-i18n="mg_small">Small</span></label>
+                <label class="choice"><input type="radio" name="imgmargin" value="big"><span data-i18n="mg_big">Large</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div id="optOrganize" hidden>
+            <fieldset class="field">
+              <legend data-i18n="lbl_org_mode">What to do</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="orgmode" value="order" checked><span data-i18n="org_order">Reorder / keep</span></label>
+                <label class="choice"><input type="radio" name="orgmode" value="delete"><span data-i18n="org_delete">Delete pages</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="orgOrder" id="orgLbl"></label>
+              <input id="orgOrder" type="text" autocomplete="off">
+              <div class="quick" id="orgQuick">
+                <button type="button" class="btn btn-ghost mini" id="orgReverse" data-i18n="btn_reverse">Reverse all</button>
+                <button type="button" class="btn btn-ghost mini" id="orgReset" data-i18n="btn_reset">Reset</button>
+              </div>
+            </div>
+            <p class="hint" id="orgTip" data-i18n="hint_order"></p>
+            <p id="orgInfo" class="hint"></p>
+          </div>
+
+          <div id="optStamp" hidden>
+            <div class="sub-box">
+              <label class="choice"><input type="checkbox" id="stNum" checked><span data-i18n="lbl_num">Add page numbers</span></label>
+              <div id="numBox">
+                <div class="grid2">
+                  <div class="field">
+                    <label for="stPos" data-i18n="lbl_pos">Position</label>
+                    <select id="stPos">
+                      <option value="bc" data-i18n="pos_bc">Bottom center</option>
+                      <option value="br" data-i18n="pos_br">Bottom right</option>
+                      <option value="bl" data-i18n="pos_bl">Bottom left</option>
+                      <option value="tc" data-i18n="pos_tc">Top center</option>
+                      <option value="tr" data-i18n="pos_tr">Top right</option>
+                      <option value="tl" data-i18n="pos_tl">Top left</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="stFmt" data-i18n="lbl_fmt">Format</label>
+                    <select id="stFmt">
+                      <option value="n">1</option>
+                      <option value="of">1 / 10</option>
+                      <option value="page" data-i18n="fmt_page">Page 1</option>
+                    </select>
+                  </div>
+                </div>
+                <label class="choice"><input type="checkbox" id="stSkip"><span data-i18n="lbl_skip">Skip the first page</span></label>
+              </div>
+            </div>
+            <div class="sub-box">
+              <label class="choice"><input type="checkbox" id="stWm"><span data-i18n="lbl_wm">Add text watermark</span></label>
+              <div id="wmBox" hidden>
+                <div class="field">
+                  <label for="wmText" data-i18n="lbl_wmtext">Watermark text</label>
+                  <input id="wmText" type="text" maxlength="60" autocomplete="off" data-i18n-ph="ph_wm" placeholder="Example: CONFIDENTIAL">
+                </div>
+                <div class="grid2">
+                  <div class="field">
+                    <label for="wmOpacity" data-i18n="lbl_wmop">Strength</label>
+                    <select id="wmOpacity">
+                      <option value="0.15" data-i18n="op_light">Light</option>
+                      <option value="0.3" selected data-i18n="op_med">Medium</option>
+                      <option value="0.5" data-i18n="op_strong">Strong</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="wmAngle" data-i18n="lbl_wmang">Direction</label>
+                    <select id="wmAngle">
+                      <option value="diag" data-i18n="ang_diag">Diagonal</option>
+                      <option value="horiz" data-i18n="ang_horiz">Horizontal</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="hint" style="margin:0" data-i18n="hint_wm_latin"></p>
+              </div>
+            </div>
+            <p id="stampInfo" class="hint"></p>
+          </div>
         </div>
 
         <p id="error" class="err" role="alert" hidden></p>
@@ -323,6 +448,9 @@ dialog form { margin-top: 16px; }
         <a class="tool-card" href="#generator" data-tool="split"><h3 data-i18n="tool_split">Split PDF</h3><p data-i18n="tool_split_d">Extract the pages you need into a new PDF.</p></a>
         <a class="tool-card" href="#generator" data-tool="compress"><h3 data-i18n="tool_compress">Compress PDF</h3><p data-i18n="tool_compress_d">Shrink PDFs that contain JPEG images, like scans and photos.</p></a>
         <a class="tool-card" href="#generator" data-tool="rotate"><h3 data-i18n="tool_rotate">Rotate PDF</h3><p data-i18n="tool_rotate_d">Turn all pages or only specific ones.</p></a>
+        <a class="tool-card" href="#generator" data-tool="images"><h3 data-i18n="tool_images">Images to PDF</h3><p data-i18n="tool_images_d">Combine JPG, PNG, and WebP images into a single PDF.</p></a>
+        <a class="tool-card" href="#generator" data-tool="organize"><h3 data-i18n="tool_organize">Organize Pages</h3><p data-i18n="tool_organize_d">Delete pages or rearrange their order.</p></a>
+        <a class="tool-card" href="#generator" data-tool="stamp"><h3 data-i18n="tool_stamp">Number &amp; Watermark</h3><p data-i18n="tool_stamp_d">Add page numbers and a text watermark to every page.</p></a>
       </div>
     </div>
   </section>
@@ -352,8 +480,6 @@ dialog form { margin-top: 16px; }
         <li><a href="https://seluminaid.github.io/secompressid/">SeCompress</a></li>
         <li><a href="#top" aria-current="page">SePDF</a></li>
         <li><a href="https://seluminaid.github.io/seocrid/">SeOCR</a></li>
-        <li><a href="https://seluminaid.github.io/secolorid/">SeColor</a></li>
-        <li><a href="https://seluminaid.github.io/seapkid/">SeApk</a></li>
       </ul>
     </div>
   </div>
@@ -405,14 +531,17 @@ const TOOLS = {
   merge: { multi: true },
   split: { multi: false },
   compress: { multi: false },
-  rotate: { multi: false }
+  rotate: { multi: false },
+  images: { multi: true, image: true },
+  organize: { multi: false },
+  stamp: { multi: false }
 };
 
 const I18N = {
   en: {
     aria_theme: 'Switch theme',
     hero_title: 'Your PDF, Simplified.',
-    hero_sub: 'Merge, split, compress, and rotate PDF documents easily, right in your browser.',
+    hero_sub: 'Merge, split, compress, rotate, organize, number, watermark, and turn images into PDF, right in your browser.',
     pick_merge_d: 'Combine PDFs into one', pick_split_d: 'Extract specific pages', pick_compress_d: 'Reduce file size', pick_rotate_d: 'Turn pages around',
     desc_merge: 'Combine two or more PDFs into one document. The order of the list sets the order of the pages.',
     desc_split: 'Extract the pages you need from a PDF into a new document.',
@@ -430,6 +559,43 @@ const I18N = {
     lbl_rot_pages: 'Page numbers', lbl_angle: 'Rotation (clockwise)',
     lbl_level: 'Compression level', lvl_low: 'Low', lvl_med: 'Medium', lvl_high: 'High',
     hint_lossy: 'JPEG images inside the PDF are recompressed, so image quality may be reduced. Text and vector graphics are not changed. PDFs without JPEG images will barely shrink.',
+    desc_images: 'Turn JPG, PNG, and WebP images into one PDF. The order of the list sets the order of the pages.',
+    desc_organize: 'Delete pages or change their order, then save the result as a new PDF.',
+    desc_stamp: 'Add page numbers and a text watermark to every page.',
+    drop_img: 'Drop images here (JPG, PNG, WebP)',
+    run_images: 'Create PDF', run_organize: 'Save New Pages', run_stamp: 'Add to PDF',
+    pick_images_d: 'Photos and scans to PDF', pick_organize_d: 'Delete and reorder pages', pick_stamp_d: 'Page numbers, text watermark',
+    tool_images: 'Images to PDF', tool_images_d: 'Combine JPG, PNG, and WebP images into a single PDF.',
+    tool_organize: 'Organize Pages', tool_organize_d: 'Delete pages or rearrange their order.',
+    tool_stamp: 'Number & Watermark', tool_stamp_d: 'Add page numbers and a text watermark to every page.',
+    lbl_imgsize: 'Page size', sz_fit: 'Fit to image',
+    lbl_imgmargin: 'Margin', mg_none: 'None', mg_small: 'Small', mg_big: 'Large',
+    lbl_org_mode: 'What to do', org_order: 'Reorder / keep', org_delete: 'Delete pages',
+    lbl_org_order: 'New page order', lbl_org_del: 'Pages to delete',
+    ph_order: 'Example: 3, 1, 2, 5-7', ph_del: 'Example: 2, 4-6',
+    hint_order: 'Pages that are not listed are removed. You can repeat a page, and write a range backwards (5-1) to reverse it.',
+    btn_reverse: 'Reverse all', btn_reset: 'Reset',
+    lbl_num: 'Add page numbers', lbl_pos: 'Position', lbl_fmt: 'Format', lbl_skip: 'Skip the first page',
+    pos_bc: 'Bottom center', pos_br: 'Bottom right', pos_bl: 'Bottom left', pos_tc: 'Top center', pos_tr: 'Top right', pos_tl: 'Top left',
+    fmt_page: 'Page 1', stamp_page: 'Page {0}',
+    lbl_wm: 'Add text watermark', lbl_wmtext: 'Watermark text', ph_wm: 'Example: CONFIDENTIAL',
+    lbl_wmop: 'Strength', op_light: 'Light', op_med: 'Medium', op_strong: 'Strong',
+    lbl_wmang: 'Direction', ang_diag: 'Diagonal', ang_horiz: 'Horizontal',
+    hint_wm_latin: 'The watermark supports letters, numbers, and common symbols. Emoji and non-Latin scripts are not supported.',
+    e_all: 'This would delete every page. Keep at least one.',
+    e_stamp_none: 'Turn on page numbers, a watermark, or both.',
+    e_wm_empty: 'Enter the watermark text.',
+    e_wm_long: 'The watermark text is too long (max 60 characters).',
+    e_wm_chars: 'The watermark supports letters, numbers, and common symbols only.',
+    fe_notimg: 'not a supported image (use JPG, PNG, WebP, GIF, or BMP).', fe_imgbad: 'damaged or unreadable image.', fe_pixels: 'image is too large (max 100 megapixels).',
+    meta_img: '{0} · {1} × {2} px',
+    hint_ok_org: 'This document has {0}. The result will have {1}.',
+    hint_ok_stamp: 'This document has {0}. Will add: {1}.',
+    s_num: 'page numbers', s_wm: 'watermark',
+    st_imaging: 'Adding image {0} of {1}...', st_organizing: 'Rearranging pages...', st_stamping: 'Stamping page {0} of {1}...',
+    res_images: 'PDF created', res_organize: 'Pages organized', res_stamp: 'Added successfully',
+    l_images: 'Images: {0}', l_pages_out: 'Pages in result: {0}', l_order: 'Page order: {0}', l_removed: 'Pages removed: {0}',
+    l_numbered: 'Pages numbered: {0}', l_wm: 'Watermark: {0}',
     hint_ok_split: 'This document has {0}. Will extract {1}.',
     hint_ok_rotate: 'This document has {0}. Will rotate {1}.',
     hint_bad: 'Invalid. {0}',
@@ -478,7 +644,7 @@ const I18N = {
   id: {
     aria_theme: 'Ganti tema',
     hero_title: 'Semua Urusan PDF, Lebih Simpel.',
-    hero_sub: 'Gabungkan, pisahkan, kompres, dan putar dokumen PDF dengan mudah, langsung di browser Anda.',
+    hero_sub: 'Gabungkan, pisahkan, kompres, putar, atur, beri nomor, beri watermark, dan ubah gambar jadi PDF, langsung di browser Anda.',
     pick_merge_d: 'Gabungkan PDF jadi satu', pick_split_d: 'Ambil halaman tertentu', pick_compress_d: 'Perkecil ukuran file', pick_rotate_d: 'Putar halaman',
     desc_merge: 'Gabungkan dua PDF atau lebih menjadi satu dokumen. Urutan daftar menentukan urutan halaman.',
     desc_split: 'Ambil halaman yang Anda perlukan dari sebuah PDF menjadi dokumen baru.',
@@ -496,6 +662,43 @@ const I18N = {
     lbl_rot_pages: 'Nomor halaman', lbl_angle: 'Putaran (searah jarum jam)',
     lbl_level: 'Tingkat kompresi', lvl_low: 'Rendah', lvl_med: 'Sedang', lvl_high: 'Tinggi',
     hint_lossy: 'Gambar JPEG di dalam PDF dikompres ulang, sehingga kualitas gambar dapat berkurang. Teks dan grafik vektor tidak diubah. PDF tanpa gambar JPEG hampir tidak akan mengecil.',
+    desc_images: 'Ubah gambar JPG, PNG, dan WebP menjadi satu PDF. Urutan daftar menentukan urutan halaman.',
+    desc_organize: 'Hapus halaman atau ubah urutannya, lalu simpan sebagai PDF baru.',
+    desc_stamp: 'Tambahkan nomor halaman dan watermark teks di setiap halaman.',
+    drop_img: 'Letakkan gambar di sini (JPG, PNG, WebP)',
+    run_images: 'Buat PDF', run_organize: 'Simpan Halaman Baru', run_stamp: 'Tambahkan ke PDF',
+    pick_images_d: 'Foto dan hasil scan ke PDF', pick_organize_d: 'Hapus dan ubah urutan halaman', pick_stamp_d: 'Nomor halaman, watermark teks',
+    tool_images: 'Gambar ke PDF', tool_images_d: 'Gabungkan gambar JPG, PNG, dan WebP menjadi satu PDF.',
+    tool_organize: 'Atur Halaman', tool_organize_d: 'Hapus halaman atau ubah urutannya.',
+    tool_stamp: 'Nomor & Watermark', tool_stamp_d: 'Tambahkan nomor halaman dan watermark teks di setiap halaman.',
+    lbl_imgsize: 'Ukuran halaman', sz_fit: 'Sesuai gambar',
+    lbl_imgmargin: 'Margin', mg_none: 'Tanpa margin', mg_small: 'Kecil', mg_big: 'Besar',
+    lbl_org_mode: 'Yang ingin dilakukan', org_order: 'Ubah urutan / pilih', org_delete: 'Hapus halaman',
+    lbl_org_order: 'Urutan halaman baru', lbl_org_del: 'Halaman yang dihapus',
+    ph_order: 'Contoh: 3, 1, 2, 5-7', ph_del: 'Contoh: 2, 4-6',
+    hint_order: 'Halaman yang tidak ditulis akan dibuang. Anda boleh mengulang halaman, dan menulis rentang terbalik (5-1) untuk membalik urutan.',
+    btn_reverse: 'Balik semua', btn_reset: 'Reset',
+    lbl_num: 'Tambahkan nomor halaman', lbl_pos: 'Posisi', lbl_fmt: 'Format', lbl_skip: 'Lewati halaman pertama',
+    pos_bc: 'Bawah tengah', pos_br: 'Bawah kanan', pos_bl: 'Bawah kiri', pos_tc: 'Atas tengah', pos_tr: 'Atas kanan', pos_tl: 'Atas kiri',
+    fmt_page: 'Hal. 1', stamp_page: 'Hal. {0}',
+    lbl_wm: 'Tambahkan watermark teks', lbl_wmtext: 'Teks watermark', ph_wm: 'Contoh: RAHASIA',
+    lbl_wmop: 'Ketebalan', op_light: 'Tipis', op_med: 'Sedang', op_strong: 'Tebal',
+    lbl_wmang: 'Arah', ang_diag: 'Miring', ang_horiz: 'Mendatar',
+    hint_wm_latin: 'Watermark mendukung huruf, angka, dan simbol umum. Emoji dan aksara non-Latin tidak didukung.',
+    e_all: 'Ini akan menghapus semua halaman. Sisakan minimal satu.',
+    e_stamp_none: 'Aktifkan nomor halaman, watermark, atau keduanya.',
+    e_wm_empty: 'Masukkan teks watermark.',
+    e_wm_long: 'Teks watermark terlalu panjang (maksimal 60 karakter).',
+    e_wm_chars: 'Watermark hanya mendukung huruf, angka, dan simbol umum.',
+    fe_notimg: 'bukan gambar yang didukung (gunakan JPG, PNG, WebP, GIF, atau BMP).', fe_imgbad: 'gambar rusak atau tidak dapat dibaca.', fe_pixels: 'gambar terlalu besar (maksimal 100 megapiksel).',
+    meta_img: '{0} · {1} × {2} px',
+    hint_ok_org: 'Dokumen ini punya {0}. Hasilnya akan punya {1}.',
+    hint_ok_stamp: 'Dokumen ini punya {0}. Akan ditambahkan: {1}.',
+    s_num: 'nomor halaman', s_wm: 'watermark',
+    st_imaging: 'Menambahkan gambar {0} dari {1}...', st_organizing: 'Menyusun ulang halaman...', st_stamping: 'Menandai halaman {0} dari {1}...',
+    res_images: 'PDF berhasil dibuat', res_organize: 'Halaman berhasil diatur', res_stamp: 'Berhasil ditambahkan',
+    l_images: 'Jumlah gambar: {0}', l_pages_out: 'Halaman hasil: {0}', l_order: 'Urutan halaman: {0}', l_removed: 'Halaman dihapus: {0}',
+    l_numbered: 'Halaman bernomor: {0}', l_wm: 'Watermark: {0}',
     hint_ok_split: 'Dokumen ini punya {0}. Akan diambil {1}.',
     hint_ok_rotate: 'Dokumen ini punya {0}. Akan diputar {1}.',
     hint_bad: 'Tidak valid. {0}',
@@ -615,6 +818,22 @@ async function inspectFile(file) {
   }
 }
 
+async function inspectImage(file) {
+  const okType = /^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name);
+  if (!okType) return { errKey: 'fe_notimg', args: [] };
+  if (file.size === 0) return { errKey: 'fe_empty', args: [] };
+  if (file.size > LIMITS.file) return { errKey: 'fe_big', args: [formatSize(LIMITS.file)] };
+  try {
+    const b = await decodeImage(file);
+    const w = b.width, h = b.height;
+    if (b.close) b.close();
+    if (w * h > 100e6) return { errKey: 'fe_pixels', args: [] };
+    return { w, h };
+  } catch (e) {
+    return { errKey: 'fe_imgbad', args: [] };
+  }
+}
+
 function loadPdf(file) {
   return file.arrayBuffer().then((buf) => PDFLib.PDFDocument.load(buf, { updateMetadata: false }));
 }
@@ -652,9 +871,57 @@ function renderErrors() {
   el.hidden = false;
 }
 
+function parseOrder(text, max) {
+  const raw = text.trim();
+  if (!raw) return { errKey: 'e_empty', args: [] };
+  const pages = [];
+  const tokens = raw.split(',');
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i].trim();
+    const m = /^(\d+)(?:\s*-\s*(\d+))?$/.exec(tok);
+    if (!m) return { errKey: 'e_format', args: [tok] };
+    const a = parseInt(m[1], 10);
+    const b = m[2] ? parseInt(m[2], 10) : a;
+    if (a < 1 || b < 1) return { errKey: 'e_zero', args: [] };
+    if (a > max) return { errKey: 'e_over', args: [a, max] };
+    if (b > max) return { errKey: 'e_over', args: [b, max] };
+    const step = a <= b ? 1 : -1;
+    for (let p = a; p !== b + step; p += step) pages.push(p);
+    if (pages.length > 5000) return { errKey: 'e_format', args: [tok] };
+  }
+  return { pages };
+}
+
+function checkedVal(name) {
+  return document.querySelector('input[name="' + name + '"]:checked').value;
+}
+
 function getSelection() {
   const item = state.items[0];
   if (!item) return {};
+  if (state.tool === 'organize') {
+    if (checkedVal('orgmode') === 'delete') {
+      const r = parseRanges($('orgOrder').value, item.pages);
+      if (r.errKey) return r;
+      const gone = new Set(r.pages);
+      const keep = [];
+      for (let p = 1; p <= item.pages; p++) if (!gone.has(p)) keep.push(p);
+      if (!keep.length) return { errKey: 'e_all', args: [] };
+      return { pages: keep, removed: r.pages };
+    }
+    return parseOrder($('orgOrder').value, item.pages);
+  }
+  if (state.tool === 'stamp') {
+    const num = $('stNum').checked, wm = $('stWm').checked;
+    if (!num && !wm) return { errKey: 'e_stamp_none', args: [] };
+    const text = $('wmText').value.trim();
+    if (wm) {
+      if (!text) return { errKey: 'e_wm_empty', args: [] };
+      if (text.length > 60) return { errKey: 'e_wm_long', args: [] };
+      if (!/^[\x20-\x7E\u00A0-\u00FF]+$/.test(text)) return { errKey: 'e_wm_chars', args: [] };
+    }
+    return { num, wm, text };
+  }
   if (state.tool === 'split') return parseRanges($('splitRange').value, item.pages);
   if (state.tool === 'rotate') {
     if (document.querySelector('input[name="rscope"]:checked').value === 'all') {
@@ -668,14 +935,15 @@ function getSelection() {
 function canRun() {
   if (state.busy) return false;
   if (state.tool === 'merge') return state.items.length >= 2;
+  if (state.tool === 'images') return state.items.length >= 1;
   if (state.items.length !== 1) return false;
-  if (state.tool === 'split' || state.tool === 'rotate') return !getSelection().errKey;
+  if (state.tool === 'split' || state.tool === 'rotate' || state.tool === 'organize' || state.tool === 'stamp') return !getSelection().errKey;
   return true;
 }
 
 function renderHints() {
   const item = state.items[0];
-  const targets = { split: $('splitInfo'), rotate: $('rotInfo') };
+  const targets = { split: $('splitInfo'), rotate: $('rotInfo'), organize: $('orgInfo'), stamp: $('stampInfo') };
   Object.keys(targets).forEach((k) => { targets[k].textContent = ''; targets[k].className = 'hint'; });
   if (!item || !targets[state.tool]) return;
   const el = targets[state.tool];
@@ -683,8 +951,15 @@ function renderHints() {
   if (sel.errKey) {
     el.textContent = t('hint_bad', t.apply(null, [sel.errKey].concat(sel.args)));
     el.className = 'hint bad';
+  } else if (state.tool === 'stamp') {
+    const parts = [];
+    if (sel.num) parts.push(t('s_num'));
+    if (sel.wm) parts.push(t('s_wm'));
+    el.textContent = t('hint_ok_stamp', pagesLabel(item.pages), parts.join(' + '));
+    el.className = 'hint good';
   } else {
-    el.textContent = t(state.tool === 'split' ? 'hint_ok_split' : 'hint_ok_rotate', pagesLabel(item.pages), describePages(sel.pages));
+    const key = { split: 'hint_ok_split', rotate: 'hint_ok_rotate', organize: 'hint_ok_org' }[state.tool];
+    el.textContent = t(key, pagesLabel(item.pages), describePages(sel.pages));
     el.className = 'hint good';
   }
   if (state.tool === 'split') el.style.margin = '6px 0 0';
@@ -693,7 +968,7 @@ function renderHints() {
 function renderList() {
   const ul = $('fileList');
   ul.textContent = '';
-  const merge = state.tool === 'merge';
+  const merge = !!TOOLS[state.tool].multi;
   const s = 'width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   state.items.forEach((it, i) => {
     const li = document.createElement('li');
@@ -704,7 +979,7 @@ function renderList() {
     n.textContent = (merge ? (i + 1) + '. ' : '') + it.name;
     const m = document.createElement('div');
     m.className = 'f-m';
-    m.textContent = t('meta_file', formatSize(it.size), pagesLabel(it.pages));
+    m.textContent = it.w ? t('meta_img', formatSize(it.size), it.w, it.h) : t('meta_file', formatSize(it.size), pagesLabel(it.pages));
     info.append(n, m);
     li.appendChild(info);
     const mk = (labelKey, svg, fn, disabled) => {
@@ -752,11 +1027,23 @@ function refresh() {
   const hasItems = state.items.length > 0;
   $('toolDesc').textContent = t('desc_' + tool);
   $('dzText').textContent = t(TOOLS[tool].multi ? 'drop_multi' : 'drop_one');
+  $('dzText').textContent = t(TOOLS[tool].image ? 'drop_img' : TOOLS[tool].multi ? 'drop_multi' : 'drop_one');
+  $('fileInput').accept = TOOLS[tool].image ? 'image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.gif,.bmp' : '.pdf,application/pdf';
   $('fileInput').multiple = TOOLS[tool].multi;
   $('fileInput').disabled = state.busy;
   $('optSplit').hidden = tool !== 'split' || !hasItems;
   $('optRotate').hidden = tool !== 'rotate' || !hasItems;
   $('optCompress').hidden = tool !== 'compress' || !hasItems;
+  $('optImages').hidden = tool !== 'images' || !hasItems;
+  $('optOrganize').hidden = tool !== 'organize' || !hasItems;
+  $('optStamp').hidden = tool !== 'stamp' || !hasItems;
+  const delMode = checkedVal('orgmode') === 'delete';
+  $('orgLbl').textContent = t(delMode ? 'lbl_org_del' : 'lbl_org_order');
+  $('orgOrder').placeholder = t(delMode ? 'ph_del' : 'ph_order');
+  $('orgQuick').hidden = delMode;
+  $('orgTip').hidden = delMode;
+  $('numBox').hidden = !$('stNum').checked;
+  $('wmBox').hidden = !$('stWm').checked;
   $('rotRangeBox').hidden = document.querySelector('input[name="rscope"]:checked').value !== 'some';
   $('runBtn').textContent = t('run_' + tool);
   $('runBtn').disabled = !canRun();
@@ -823,13 +1110,176 @@ async function addFiles(list) {
   let total = state.items.reduce((s, it) => s + it.size, 0);
   for (const f of queue) {
     if (total + f.size > LIMITS.total) { state.errors.push({ name: f.name, key: 'fe_total', args: [formatSize(LIMITS.total)] }); continue; }
-    const r = await inspectFile(f);
+    const r = TOOLS[state.tool].image ? await inspectImage(f) : await inspectFile(f);
     if (r.errKey) { state.errors.push({ name: f.name, key: r.errKey, args: r.args }); continue; }
     total += f.size;
-    state.items.push({ id: ++state.uid, file: f, name: f.name, size: f.size, pages: r.pages });
+    state.items.push({ id: ++state.uid, file: f, name: f.name, size: f.size, pages: r.pages, w: r.w, h: r.h });
   }
+  if (state.tool === 'organize' && state.items[0]) setDefaultOrder();
   setBusy(false);
   idleStatus();
+}
+
+function setDefaultOrder() {
+  const item = state.items[0];
+  $('orgOrder').value = item && checkedVal('orgmode') === 'order' ? '1-' + item.pages : '';
+}
+
+async function canvasPng(source, w, h) {
+  return new Promise((resolve, reject) => {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    c.getContext('2d').drawImage(source, 0, 0, w, h);
+    c.toBlob((b) => (b ? resolve(b) : reject(new Error('encode'))), 'image/png');
+  });
+}
+
+async function embedImage(out, file) {
+  const bmp = await decodeImage(file);
+  const bw = bmp.width, bh = bmp.height;
+  const isJpg = /^image\/jpeg$/.test(file.type) || /\.jpe?g$/i.test(file.name);
+  const isPng = /^image\/png$/.test(file.type) || /\.png$/i.test(file.name);
+  try {
+    if (isJpg) {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      try {
+        const im = await out.embedJpg(buf);
+        if (im.width === bw && im.height === bh) return im;
+      } catch (e) {}
+      const blob = await encodeJpeg(bmp, bw, bh, 0.92);
+      return await out.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+    }
+    if (isPng) {
+      try {
+        return await out.embedPng(new Uint8Array(await file.arrayBuffer()));
+      } catch (e) {}
+    }
+    const blob = await canvasPng(bmp, bw, bh);
+    return await out.embedPng(new Uint8Array(await blob.arrayBuffer()));
+  } finally {
+    if (bmp.close) bmp.close();
+  }
+}
+
+async function opImages() {
+  const size = checkedVal('imgsize');
+  const mg = { none: 0, small: 18, big: 36 }[checkedVal('imgmargin')];
+  const out = await PDFLib.PDFDocument.create();
+  const n = state.items.length;
+  for (let i = 0; i < n; i++) {
+    setStatus('st_imaging', 'busy', i + 1, n);
+    setProgress(i, n);
+    await tick();
+    const img = await embedImage(out, state.items[i].file);
+    const iw = img.width, ih = img.height;
+    let pw, ph;
+    if (size === 'fit') {
+      let k = 0.75;
+      if (Math.max(iw, ih) * k > 2000) k = 2000 / Math.max(iw, ih);
+      pw = iw * k + 2 * mg;
+      ph = ih * k + 2 * mg;
+    } else {
+      const base = size === 'a4' ? [595.28, 841.89] : [612, 792];
+      const land = iw > ih;
+      pw = land ? base[1] : base[0];
+      ph = land ? base[0] : base[1];
+    }
+    const page = out.addPage([pw, ph]);
+    const sc = Math.min((pw - 2 * mg) / iw, (ph - 2 * mg) / ih);
+    const dw = iw * sc, dh = ih * sc;
+    page.drawImage(img, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+  }
+  setProgress(n, n);
+  setStatus('st_saving', 'busy');
+  await tick();
+  const bytes = await savePdf(out);
+  return { bytes, name: 'images.pdf', titleKey: 'res_images', lines: [['l_images', n], ['l_pages_out', n], ['l_size', formatSize(bytes.length)]] };
+}
+
+async function opOrganize() {
+  const item = state.items[0];
+  const sel = getSelection();
+  setStatus('st_organizing', 'busy');
+  await tick();
+  const src = await loadPdf(item.file);
+  const out = await PDFLib.PDFDocument.create();
+  const pages = await out.copyPages(src, sel.pages.map((p) => p - 1));
+  pages.forEach((p) => out.addPage(p));
+  const bytes = await savePdf(out);
+  const lines = [['l_pages_out', sel.pages.length], ['l_order', { pages: sel.pages }]];
+  if (sel.removed) lines.push(['l_removed', { pages: sel.removed }]);
+  lines.push(['l_size', formatSize(bytes.length)]);
+  return { bytes, name: baseName(item.name) + '-organized.pdf', titleKey: 'res_organize', lines };
+}
+
+function pageGeo(page) {
+  const box = page.getCropBox();
+  const rot = ((Math.round(page.getRotation().angle / 90) * 90) % 360 + 360) % 360;
+  const sw = rot % 180 === 0;
+  return { w: box.width, h: box.height, ox: box.x, oy: box.y, rot, W: sw ? box.width : box.height, H: sw ? box.height : box.width };
+}
+
+function placeAt(g, vx, vy, a) {
+  let x, y;
+  if (g.rot === 0) { x = vx; y = vy; }
+  else if (g.rot === 90) { x = g.w - vy; y = vx; }
+  else if (g.rot === 180) { x = g.w - vx; y = g.h - vy; }
+  else { x = vy; y = g.h - vx; }
+  return { x: x + g.ox, y: y + g.oy, angle: (a + g.rot) % 360 };
+}
+
+async function opStamp() {
+  const { rgb, degrees, StandardFonts } = PDFLib;
+  const item = state.items[0];
+  const sel = getSelection();
+  const pos = $('stPos').value, fmt = $('stFmt').value, skip = $('stSkip').checked;
+  const opacity = parseFloat($('wmOpacity').value);
+  const diag = $('wmAngle').value === 'diag';
+  setStatus('st_reading', 'busy');
+  await tick();
+  const doc = await loadPdf(item.file);
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const pages = doc.getPages();
+  const total = pages.length;
+  let numbered = 0;
+  for (let i = 0; i < total; i++) {
+    if (i % 5 === 0) { setStatus('st_stamping', 'busy', i + 1, total); setProgress(i, total); await tick(); }
+    const page = pages[i];
+    const g = pageGeo(page);
+    if (sel.num && !(skip && i === 0)) {
+      const n = i + 1;
+      const text = fmt === 'of' ? n + ' / ' + total : fmt === 'page' ? t('stamp_page', n) : String(n);
+      const fs = 10;
+      const tw = font.widthOfTextAtSize(text, fs);
+      const vx = pos[1] === 'l' ? 30 : pos[1] === 'r' ? g.W - 30 - tw : (g.W - tw) / 2;
+      const vy = pos[0] === 'b' ? 24 : g.H - 24 - fs * 0.72;
+      const p = placeAt(g, vx, vy, 0);
+      page.drawText(text, { x: p.x, y: p.y, size: fs, font, color: rgb(0.25, 0.25, 0.25), rotate: degrees(p.angle) });
+      numbered++;
+    }
+    if (sel.wm) {
+      const tw100 = font.widthOfTextAtSize(sel.text, 100);
+      const target = diag ? 0.72 * Math.hypot(g.W, g.H) : 0.8 * g.W;
+      const fs = Math.max(12, Math.min(160, target / tw100 * 100));
+      const tw = font.widthOfTextAtSize(sel.text, fs);
+      const al = diag ? Math.PI / 4 : 0;
+      const cx = g.W / 2, cy = g.H / 2;
+      const vx = cx - (tw / 2) * Math.cos(al) + 0.3 * fs * Math.sin(al);
+      const vy = cy - (tw / 2) * Math.sin(al) - 0.3 * fs * Math.cos(al);
+      const p = placeAt(g, vx, vy, diag ? 45 : 0);
+      page.drawText(sel.text, { x: p.x, y: p.y, size: fs, font, color: rgb(0.5, 0.5, 0.5), opacity, rotate: degrees(p.angle) });
+    }
+  }
+  setProgress(total, total);
+  setStatus('st_saving', 'busy');
+  await tick();
+  const bytes = await savePdf(doc);
+  const lines = [['l_pages_out', total]];
+  if (sel.num) lines.push(['l_numbered', numbered]);
+  if (sel.wm) lines.push(['l_wm', sel.text]);
+  lines.push(['l_size', formatSize(bytes.length)]);
+  return { bytes, name: baseName(item.name) + '-stamped.pdf', titleKey: 'res_stamp', lines };
 }
 
 async function opMerge() {
@@ -958,7 +1408,7 @@ async function opCompress() {
   return { bytes, name: baseName(item.name) + '-compressed.pdf', titleKey: 'res_compress', lines };
 }
 
-const OPS = { merge: opMerge, split: opSplit, compress: opCompress, rotate: opRotate };
+const OPS = { merge: opMerge, split: opSplit, compress: opCompress, rotate: opRotate, images: opImages, organize: opOrganize, stamp: opStamp };
 
 function showResult(out) {
   if (state.url) URL.revokeObjectURL(state.url);
@@ -998,6 +1448,7 @@ function selectTool(name) {
   clearResult();
   $('splitRange').value = '';
   $('rotRange').value = '';
+  $('orgOrder').value = '';
   refresh();
   idleStatus();
 }
@@ -1072,7 +1523,11 @@ function init() {
   bindDialog('termsLink', 'termsDlg');
   $('fileInput').addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
   const onOpt = () => { clearResult(); refresh(); idleStatus(); };
-  ['splitRange', 'rotRange'].forEach((id) => $(id).addEventListener('input', onOpt));
+  ['splitRange', 'rotRange', 'orgOrder', 'wmText'].forEach((id) => $(id).addEventListener('input', onOpt));
+  document.querySelectorAll('#optImages input, #optStamp input[type="checkbox"], #optStamp select').forEach((el) => el.addEventListener('change', onOpt));
+  document.querySelectorAll('input[name="orgmode"]').forEach((el) => el.addEventListener('change', () => { setDefaultOrder(); onOpt(); }));
+  $('orgReverse').addEventListener('click', () => { const it = state.items[0]; if (it) { $('orgOrder').value = it.pages > 1 ? it.pages + '-1' : '1'; onOpt(); } });
+  $('orgReset').addEventListener('click', () => { setDefaultOrder(); onOpt(); });
   document.querySelectorAll('input[name="rscope"], input[name="angle"], input[name="level"]').forEach((el) => el.addEventListener('change', onOpt));
   $('runBtn').addEventListener('click', run);
   $('again').addEventListener('click', () => {
