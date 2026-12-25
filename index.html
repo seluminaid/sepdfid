@@ -5,26 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#6D4AFF" id="browserThemeColor">
 <title>SePDF — Simple Online PDF Tools</title>
-<link rel="icon" type="image/png" href="logo.jpg">
-<link rel="apple-touch-icon" href="logo.jpg">
-
-<meta property="og:image" content="https://seluminaid.github.io/sepdfid/logo.jpg">
-<meta name="twitter:image" content="https://seluminaid.github.io/sepdfid/logo.jpg">
-
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "WebSite",
- "name": "SePDF",
- "url": "https://seluminaid.github.io/sepdfid/",
- "image": "https://seluminaid.github.io/sepdfid/logo.jpg"
-}
-</script>
-
 <meta name="description" content="Merge, split, compress, rotate, organize, number, watermark, and turn images into PDF, right in your browser.">
 <meta property="og:title" content="SePDF — Simple Online PDF Tools">
 <meta property="og:description" content="Merge, split, compress, rotate, organize, number, watermark, and turn images into PDF, right in your browser.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -185,6 +173,24 @@ dialog form { margin-top: 16px; }
   .generator-card { padding: 18px; }
   .hero { padding-top: 44px; }
 }
+.rempty { display: none; }
+@media (min-width: 1000px) {
+  .generator-section { max-width: 1080px; }
+  .picker { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+  .pick { min-height: 96px; padding: 12px 10px; }
+  .pick b { font-size: 0.88rem; line-height: 1.25; }
+  .pick small { font-size: 0.74rem; }
+  .generator-card { padding: 32px; }
+  .pane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .col-l, .col-r { min-width: 0; }
+  .col-r { position: sticky; top: 84px; min-height: 420px; padding: 22px; border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--surface-2); display: grid; align-content: center; }
+  .col-r:has(#result:not([hidden])) { align-content: start; border-style: solid; }
+  .col-r .result-area { margin-top: 0; border: 0; padding: 0; background: none; }
+  .rempty { display: grid; justify-items: center; gap: 8px; text-align: center; color: var(--text-dim); padding: 40px 0; }
+  .rempty svg { opacity: 0.6; }
+  .rempty p { margin: 0; font-size: 0.92rem; }
+  .col-r:has(#result:not([hidden])) .rempty { display: none; }
+}
 .footer { border-top: 1px solid var(--border); padding: 40px 0 0; }
 .footer-inner { max-width: 960px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 1fr; gap: 24px; }
 .footer-brand p.footer-title { font-family: var(--font-display); font-weight: 700; margin: 0 0 6px; font-size: 1.05rem; }
@@ -247,7 +253,8 @@ dialog form { margin-top: 16px; }
     </ul>
     <div class="generator-card">
 
-      <div id="panel">
+      <div id="panel" class="pane">
+      <div class="col-l">
         <p class="hint" id="toolDesc"></p>
 
         <label id="dz" class="dz" for="fileInput" tabindex="0">
@@ -406,6 +413,12 @@ dialog form { margin-top: 16px; }
         <p id="status" class="status" role="status"></p>
         <progress id="prog" max="1" value="0" hidden></progress>
 
+      </div>
+      <div class="col-r">
+        <div class="rempty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>
+          <p data-i18n="res_empty">Your result will appear here.</p>
+        </div>
         <div id="result" class="result-area" hidden>
           <h3 id="resTitle"></h3>
           <ul id="resList"></ul>
@@ -414,6 +427,7 @@ dialog form { margin-top: 16px; }
             <button id="again" class="btn btn-ghost" type="button" data-i18n="btn_again">Process Another File</button>
           </div>
         </div>
+      </div>
       </div>
 
       <p class="privacy-note" data-i18n="privacy_note">Your files are processed in your browser and are not uploaded to a server by this app.</p>
@@ -480,6 +494,8 @@ dialog form { margin-top: 16px; }
         <li><a href="https://seluminaid.github.io/secompressid/">SeCompress</a></li>
         <li><a href="#top" aria-current="page">SePDF</a></li>
         <li><a href="https://seluminaid.github.io/seocrid/">SeOCR</a></li>
+        <li><a href="https://seluminaid.github.io/secolorid/">SeColor</a></li>
+        <li><a href="https://seluminaid.github.io/seapkid/">SeAPK</a></li>
       </ul>
     </div>
   </div>
@@ -623,6 +639,7 @@ const I18N = {
     l_noimg: 'This PDF has no JPEG images that can be recompressed, so there is no output file. Re-saving the document alone does not count as compression.',
     l_nosave: 'The result is not smaller than the original, so there is no output file. This document is probably already optimized.',
     btn_download: 'Download {0}', btn_again: 'Process Another File',
+    res_empty: 'Your result will appear here.',
     privacy_note: 'Your files are processed in your browser and are not uploaded to a server by this app.',
     why_title: 'Why SePDF?',
     f1_t: 'Simple', f1_d: 'Pick a tool, add your file, download the result.',
@@ -726,6 +743,7 @@ const I18N = {
     l_noimg: 'PDF ini tidak punya gambar JPEG yang bisa dikompres ulang, jadi tidak ada file hasil. Menyimpan ulang dokumen saja tidak dihitung sebagai kompresi.',
     l_nosave: 'Hasilnya tidak lebih kecil dari file awal, jadi tidak ada file hasil. Dokumen ini kemungkinan sudah dioptimalkan.',
     btn_download: 'Unduh {0}', btn_again: 'Proses File Lain',
+    res_empty: 'Hasilnya akan muncul di sini.',
     privacy_note: 'File Anda diproses di browser dan tidak diunggah ke server oleh aplikasi ini.',
     why_title: 'Mengapa SePDF?',
     f1_t: 'Simpel', f1_d: 'Pilih alat, masukkan file, unduh hasilnya.',
